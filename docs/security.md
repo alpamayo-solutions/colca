@@ -142,8 +142,8 @@ See [reading the answer to your own command](concepts.md#reading-the-answer-to-y
 anyone holding `configure` on it. Three narrower classes are also admitted, each
 covering only the part of `_CmdEdit` that matches the hazard: `annotate` covers
 every annotation write -- creating one, and changing or removing anyone's,
-including its start and its signals; `operate` covers creating an annotation,
-or changing or removing one's own as long as its type, start and signals stay
+including its start and its signals; `operate` covers creating an annotation
+in one's own name (its `source` the person's, `user/<sub>`), or changing or removing one's own as long as its type, start and signals stay
 what the node derives its id from; `param` covers setting the value
 and metadata of an existing constant, through an `update` or a single-key
 `metadata` edit (see [concepts.md](concepts.md#writing-one-metadata-key)) — an
