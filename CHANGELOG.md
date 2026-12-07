@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.46.1](https://github.com/alpamayo-solutions/colca/compare/v0.46.0...v0.46.1) (2026-12-07)
+
+
+### Fixes
+
+* **deps:** bump gorilla/websocket past GO-2026-6278 ([#282](https://github.com/alpamayo-solutions/colca/issues/282)) ([c9aa35c](https://github.com/alpamayo-solutions/colca/commit/c9aa35ce86d5c54b556c812708f7f7912bb49a81))
+
 ## [0.46.0](https://github.com/alpamayo-solutions/colca/compare/v0.45.1...v0.46.0) (2026-12-07)
 
 
