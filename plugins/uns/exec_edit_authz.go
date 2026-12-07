@@ -110,19 +110,22 @@ func AnnotationSource(e *Entry) string {
 }
 
 // annotationOperable reports whether an operate grant may carry this annotation
-// intent: always for a create, and for an update or delete only of the
-// person's own annotation, which the derived id proves without a lookup. The id
-// is re-derived from the intent's signal_ids, so an update under operate must
-// keep the original signal set. Annotate and configure may change any
-// annotation, including its start and its signals.
+// intent: a create in the person's own name, and an update or delete only of
+// the person's own annotation, which the derived id proves without a lookup.
+// The id is re-derived from the intent's signal_ids, so an update under operate
+// must keep the original signal set. Annotate and configure may change any
+// annotation, including its start and its signals, and may name any source.
 func annotationOperable(intent editIntent, actor *Entry) bool {
-	if intent.Action == "create" {
-		return true
-	}
-	if actor == nil || intent.TimeStart == nil || intent.AnnotationID == "" {
+	if actor == nil {
 		return false
 	}
 	source := AnnotationSource(actor)
+	if intent.Action == "create" {
+		return intent.Source == source
+	}
+	if intent.TimeStart == nil || intent.AnnotationID == "" {
+		return false
+	}
 	own := deriveAnnotationID(intent.AnnotationTypeID, source, *intent.TimeStart, intent.SignalIDs)
 	return intent.Source == source && intent.AnnotationID == own
 }

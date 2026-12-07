@@ -190,6 +190,10 @@ func TestAnOperatorAnnotatesAndEditsOnlyTheirOwn(t *testing.T) {
 	if code, message, _, _ := exec.ExecuteWithWrites(operator, "_CmdEdit", "apply", annotate("op-c2", "create", own, "", []string{"sig-2"})); code != 409 {
 		t.Fatalf("operator create outside their zone = %d %q, want refused", code, message)
 	}
+	anna := AnnotationSource(&Entry{ULID: "kc-sub-anna", Kind: KindHuman})
+	if code, message, _, _ := exec.ExecuteWithWrites(operator, "_CmdEdit", "apply", annotate("op-c3", "create", anna, "", []string{"sig-1"})); code != 409 {
+		t.Fatalf("operator creating in another author's name = %d %q, want refused", code, message)
+	}
 	ownID := deriveAnnotationID("at-1", own, 1710000000.0, []string{"sig-1"})
 	if code, message, _, _ := exec.ExecuteWithWrites(operator, "_CmdEdit", "apply", annotate("op-u-own", "update", own, ownID, []string{"sig-1"})); code != 200 {
 		t.Fatalf("operator updating their own annotation = %d %q", code, message)
